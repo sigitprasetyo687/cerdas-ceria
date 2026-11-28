@@ -1,21 +1,39 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CERDAS CERIA KIDS</title>
-<style>body{font-family:Arial;text-align:center;background:#FEF9C3;padding:15px}.card{background:#fff;padding:20px;border-radius:25px;max-width:420px;margin:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{font-size:20px;padding:14px;border:none;border-radius:18px;background:#F59E0B;color:#fff;margin:5px;width:100%}.menu-btn{background:#fff;color:#333;box-shadow:0 3px 10px #ddd}.p{font-size:110px;line-height:1.1}.back{background:#888}.kartu{font-size:35px;padding:15px 5px;background:#3B82F6}.kartu.buka{background:#FEF3C7;color:#000}.kartu.benar{background:#22C55E}</style>
-</head><body>
-  <div id="lock" class="card">
+<style>
+body{font-family:Arial;text-align:center;background:#FEF9C3;padding:15px}
+.card{background:#fff;padding:20px;border-radius:25px;max-width:420px;margin:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font-size:20px;padding:14px;border:none;border-radius:18px;background:#F59E0B;color:#fff;margin:5px;width:100%;cursor:pointer}
+.menu-btn{background:#fff;color:#333;box-shadow:0 3px 10px #ddd;font-size:22px}
+.p{font-size:110px;line-height:1.1}
+.back{background:#888}
+.kartu{font-size:35px;padding:15px 5px;background:#3B82F6}
+.kartu.buka{background:#FEF3C7;color:#000}
+.kartu.benar{background:#22C55E}
+input{font-size:20px;padding:12px;width:90%;text-align:center;border-radius:15px;border:2px solid #F59E0B}
+</style>
+</head>
+<body>
+
+<div id="lock" class="card">
 <h1>🔒 CERDAS CERIA KIDS</h1>
 <p>Masukkan Kode Akses dari Shopee ya!</p>
-<input id="kode" placeholder="Contoh: CERDAS-A1" style="font-size:20px;padding:12px;width:90%;text-align:center;border-radius:15px;border:2px solid #F59E0B">
+<input id="kode" placeholder="Contoh: CERDAS-A1">
 <br><br>
 <button onclick="buka()">🔓 BUKA GAME</button>
 <p id="salah" style="color:red"></p>
 <p style="font-size:13px">Belum punya kode? Order di Shopee dulu ya!</p>
 </div>
+
 <script>
 function buka(){
 let k=document.getElementById('kode').value.trim().toUpperCase();
-let daftar=['CERDAS-A1','CERDAS-B2','CERDAS-C3','CERDAS-DEMO'];
+let daftar=['CERDAS-A1','CERDAS-B2','CERDAS-C3','CERDAS-DEMO','CERDAS-01','CERDAS-02','CERDAS-03','CERDAS-04','CERDAS-05','CERDAS-06','CERDAS-07','CERDAS-08','CERDAS-09','CERDAS-10','CERDAS-11','CERDAS-12','CERDAS-13','CERDAS-14','CERDAS-15','CERDAS-16','CERDAS-17','CERDAS-18','CERDAS-19','CERDAS-20'];
 if(daftar.includes(k)){
 document.getElementById('lock').style.display='none';
 document.getElementById('menu').style.display='block';
@@ -24,9 +42,50 @@ document.getElementById('salah').innerText='❌ Kode salah! Cek chat Shopee ya!'
 }
 }
 </script>
-<div id="menu" class="card" style="display:none"> 🌟 CERDAS CERIA KIDS 🌟</h1><p>Pilih Game Yuk!</p><div class="grid" id="grid"></div></div>
-<div id="game" class="card" style="display:none"><div id="score">Skor: 0 ⭐</div><div class="p" id="p"></div><p id="q"></p><div id="opts"></div><p id="msg"></p><button onclick="bunyi(880)">🔊 Bunyiin</button><button onclick="next()">Soal Berikutnya ➡️</button><button class="back" onclick="home()">🏠 Kembali ke Menu</button></div>
-<div id="mem" class="card" style="display:none"><h2>🃏 Cari Pasangan!</h2><div id="mscore">Pasangan Ketemu: 0 / 6 ⭐</div><div class="grid" id="mgrid" style="grid-template-columns:repeat(4,1fr);margin-top:10px"></div><p id="mmsg">Pencet kartunya yuk!</p><button onclick="acakMem()">🔄 Main Lagi</button><button class="back" onclick="home()">🏠 Kembali ke Menu</button></div>
+
+<div id="menu" class="card" style="display:none">
+<h1>🌟 CERDAS CERIA KIDS 🌟</h1>
+<p>Pilih Game Yuk!</p>
+<div class="grid">
+<button class="menu-btn" onclick="start('Angka')">🔢<br>Angka</button>
+<button class="menu-btn" onclick="start('Huruf')">🔤<br>Huruf</button>
+<button class="menu-btn" onclick="start('Warna')">🎨<br>Warna</button>
+<button class="menu-btn" onclick="start('Hewan')">🐶<br>Hewan</button>
+<button class="menu-btn" onclick="start('Buah')">🍎<br>Buah</button>
+<button class="menu-btn" onclick="start('Bentuk')">🔺<br>Bentuk</button>
+<button class="menu-btn" onclick="start('Kendaraan')">🚗<br>Kendaraan</button>
+<button class="menu-btn" onclick="start('Profesi')">🩺<br>Profesi</button>
+<button class="menu-btn" onclick="start('Sayur')">🥕<br>Sayur</button>
+<button class="menu-btn" onclick="start('Musik')">🎸<br>Musik</button>
+<button class="menu-btn" onclick="start('Rumah')">🏠<br>Rumah</button>
+<button class="menu-btn" onclick="start('Cuaca')">☀️<br>Cuaca</button>
+<button class="menu-btn" onclick="start('Olahraga')">⚽<br>Olahraga</button>
+<button class="menu-btn" onclick="start('English')">🇬🇧<br>English</button>
+<button class="menu-btn" onclick="start('Matematika')">🧮<br>Matematika</button>
+<button class="menu-btn" onclick="start('Memory')">🃏<br>Memory</button>
+</div>
+</div>
+
+<div id="game" class="card" style="display:none">
+<div id="score">Skor: 0 ⭐</div>
+<div class="p" id="p"></div>
+<p id="q"></p>
+<div id="opts"></div>
+<p id="msg"></p>
+<button onclick="bunyi(880)">🔊 Bunyiin</button>
+<button onclick="next()">Soal Berikutnya ➡️</button>
+<button class="back" onclick="home()">🏠 Kembali ke Menu</button>
+</div>
+
+<div id="mem" class="card" style="display:none">
+<h2>🃏 Cari Pasangan!</h2>
+<div id="mscore">Pasangan Ketemu: 0 / 6 ⭐</div>
+<div class="grid" id="mgrid" style="grid-template-columns:repeat(4,1fr);margin-top:10px"></div>
+<p id="mmsg">Pencet kartunya yuk!</p>
+<button onclick="acakMem()">🔄 Main Lagi</button>
+<button class="back" onclick="home()">🏠 Kembali ke Menu</button>
+</div>
+
 <script>
 let score=0,ans='',ac,cur='';
 let ALL={
@@ -46,8 +105,6 @@ Olahraga:{q:'Olahraga apa ini?',d:[['Sepak Bola','⚽'],['Basket','🏀'],['Rena
 English:{q:'Letter ? is for what word?',d:[['APPLE','A'],['BALL','B'],['CAT','C'],['DOG','D'],['ELEPHANT','E'],['FISH','F'],['GRAPE','G'],['HORSE','H'],['ICE CREAM','I'],['JUICE','J'],['KITE','K'],['LION','L'],['MONKEY','M'],['NOSE','N'],['ORANGE','O'],['PENGUIN','P'],['QUEEN','Q'],['RABBIT','R'],['SUN','S'],['TIGER','T'],['UMBRELLA','U'],['VIOLIN','V'],['WHALE','W'],['BOX','X'],['YO-YO','Y'],['ZEBRA','Z']]},
 Matematika:{q:'Ayo hitung pake jari!',d:[]}
 };
-let icons={Angka:'🔢',Huruf:'🔤',Warna:'🎨',Hewan:'🐶',Buah:'🍎',Bentuk:'🔺',Kendaraan:'🚗',Profesi:'🩺',Sayur:'🥕',Musik:'🎸',Rumah:'🏠',Cuaca:'☀️',Olahraga:'⚽',English:'🇬🇧',Matematika:'🧮',Memory:'🃏'};
-document.getElementById('grid').innerHTML=Object.keys(ALL).map(k=>`<button class="menu-btn" onclick="start('${k}')">${icons[k]}<br>${k}</button>`).join('')+`<button class="menu-btn" onclick="start('Memory')">🃏<br>Memory</button>`;
 function start(k){cur=k;document.getElementById('menu').style.display='none';if(k==='Memory'){document.getElementById('game').style.display='none';document.getElementById('mem').style.display='block';acakMem();return;}score=0;document.getElementById('score').innerText='Skor: 0 ⭐';document.getElementById('mem').style.display='none';document.getElementById('game').style.display='block';next();}
 function home(){document.getElementById('menu').style.display='block';document.getElementById('game').style.display='none';document.getElementById('mem').style.display='none';}
 function bunyi(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();let o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0.3,ac.currentTime);o.start();o.stop(ac.currentTime+0.3);}catch(e){}}
@@ -69,4 +126,6 @@ return;
 }
 let d=ALL[cur].d;let w=d[Math.floor(Math.random()*d.length)];ans=w[0];let pe=document.getElementById('p');pe.style.fontSize='110px';pe.innerText=w[1];document.getElementById('q').innerText=ALL[cur].q;document.getElementById('msg').innerText='';let o=[w];while(o.length<3){let r=d[Math.floor(Math.random()*d.length)];if(!o.includes(r))o.push(r);}o.sort(()=>Math.random()-.5);document.getElementById('opts').innerHTML=o.map(x=>`<button onclick="check('${x[0]}')">${x[0]}</button>`).join('');}
 function check(n){if(n===ans){score+=10;document.getElementById('msg').innerText=(cur==='English'?'🎉 CORRECT! This is '+ans+'!':cur==='Matematika'?'🎉 BENAR! Kamu pintar berhitung!':'🎉 BENAR! Ini '+ans+'!');document.getElementById('score').innerText='Skor: '+score+' ⭐';bunyi(880);setTimeout(()=>bunyi(1200),200);ngomong(cur==='English'?'Correct! Great job! '+ans:cur==='Matematika'?'Benar! Kamu pintar berhitung!':'Benar! Ini '+ans);setTimeout(next,1000);}else{document.getElementById('msg').innerText=(cur==='English'?'Try again! 💪':cur==='Matematika'?'Coba lagi! Hitung pake jari 💪':'Coba lagi yuk! 💪');bunyi(200);ngomong(cur==='English'?'Try again':cur==='Matematika'?'Coba lagi ya, hitung pake jari':'Coba lagi yuk');}}
-</script></body></html>
+</script>
+</body>
+</html>
