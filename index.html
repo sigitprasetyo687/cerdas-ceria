@@ -3,7 +3,7 @@
 <title>CERDAS CERIA KIDS</title>
 <style>body{font-family:Arial;text-align:center;background:#FEF9C3;padding:15px}.card{background:#fff;padding:20px;border-radius:25px;max-width:420px;margin:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{font-size:20px;padding:14px;border:none;border-radius:18px;background:#F59E0B;color:#fff;margin:5px;width:100%}.menu-btn{background:#fff;color:#333;box-shadow:0 3px 10px #ddd}.p{font-size:110px;line-height:1.1}.back{background:#888}.kartu{font-size:35px;padding:15px 5px;background:#3B82F6}.kartu.buka{background:#FEF3C7;color:#000}.kartu.benar{background:#22C55E}input{font-size:20px;padding:12px;width:90%;text-align:center;border-radius:15px;border:2px solid #F59E0B}</style>
 </head><body>
-<div id="lock" class="card"><h1>🔒 CERDAS CERIA KIDS</h1><p>Masukkan Kode Akses dari Shopee ya!</p><input id="kode" placeholder="Contoh: CERDAS-DEMO"><br><br><button onclick="buka()">🔓 BUKA GAME</button><p id="salah" style="color:red"></p><p style="font-size:13px">Belum punya kode? Order di Shopee dulu ya!</p></div>
+<div id="lock" class="card"><h1>🔒 CERDAS CERIA KIDS</h1><p>Masukkan Kode Akses dari Shopee ya!</p><input id="kode" placeholder="Contoh: CERDAS-DEMO"><br><br><button onclick="buka()">🔓 BUKA GAME</button><p id="salah" style="color:red"></p></div>
 <script>
 function buka(){
 var k=document.getElementById('kode').value.trim().toUpperCase();
@@ -17,48 +17,140 @@ document.getElementById('salah').innerText='Kode salah! Cek chat Shopee ya!';
 }
 </script>
 <div id="menu" class="card" style="display:none"><h1>🌟 CERDAS CERIA KIDS 🌟</h1><p>Pilih Game Yuk!</p><div class="grid" id="grid"></div></div>
-<div id="game" class="card" style="display:none"><div id="score">Skor: 0 ⭐</div><div class="p" id="p"></div><p id="q"></p><div id="opts"></div><p id="msg"></p><button onclick="bunyi(880)">🔊 Bunyiin</button><button onclick="next()">Soal Berikutnya ➡️</button><button class="back" onclick="home()">🏠 Kembali ke Menu</button></div>
-<div id="mem" class="card" style="display:none"><h2>🃏 Cari Pasangan!</h2><div id="mscore">Pasangan Ketemu: 0 / 6 ⭐</div><div class="grid" id="mgrid" style="grid-template-columns:repeat(4,1fr);margin-top:10px"></div><p id="mmsg">Pencet kartunya yuk!</p><button onclick="acakMem()">🔄 Main Lagi</button><button class="back" onclick="home()">🏠 Kembali ke Menu</button></div>
+<div id="game" class="card" style="display:none"><div id="score">Skor: 0</div><div class="p" id="p"></div><p id="q"></p><div id="opts"></div><p id="msg"></p><button onclick="bunyi(880)">🔊 Bunyiin</button><button onclick="next()">Soal Berikutnya</button><button class="back" onclick="home()">🏠 Kembali ke Menu</button></div>
+<div id="mem" class="card" style="display:none"><h2>🃏 Cari Pasangan!</h2><div id="mscore">Pasangan Ketemu: 0 / 6</div><div class="grid" id="mgrid" style="grid-template-columns:repeat(4,1fr);margin-top:10px"></div><p id="mmsg">Pencet kartunya yuk!</p><button onclick="acakMem()">🔄 Main Lagi</button><button class="back" onclick="home()">🏠 Kembali ke Menu</button></div>
 <script>
-let score=0,ans='',ac,cur='';
-let ALL={
-Angka:{q:'Angka berapa ini?',d:[['0','0️⃣'],['1','1️⃣'],['2','2️⃣'],['3','3️⃣'],['4','4️⃣'],['5','5️⃣'],['6','6️⃣'],['7','7️⃣'],['8','8️⃣'],['9','9️⃣']]},
-Huruf:{q:'Huruf apa ini?',d:[['A','🅰️'],['B','🅱️'],['C','©️'],['D','🇩'],['E','🇪'],['F','🇫'],['G','🇬'],['H','🇭'],['I','🇮'],['J','🇯']]},
-Warna:{q:'Warna apa ini?',d:[['Merah','🔴'],['Kuning','🟡'],['Hijau','🟢'],['Biru','🔵'],['Ungu','🟣'],['Orange','🟠'],['Hitam','⚫'],['Putih','⚪'],['Pink','🩷'],['Coklat','🟤']]},
-Hewan:{q:'Hewan apa ini?',d:[['Anjing','🐶'],['Kucing','🐱'],['Sapi','🐄'],['Ayam','🐔'],['Bebek','🦆'],['Gajah','🐘'],['Singa','🦁'],['Kuda','🐴'],['Kelinci','🐰'],['Monyet','🐵']]},
-Buah:{q:'Buah apa ini?',d:[['Apel','🍎'],['Pisang','🍌'],['Jeruk','🍊'],['Anggur','🍇'],['Mangga','🥭'],['Stroberi','🍓'],['Semangka','🍉'],['Nanas','🍍'],['Pir','🍐'],['Lemon','🍋']]},
-Bentuk:{q:'Bentuk apa ini?',d:[['Lingkaran','🔴'],['Segitiga','🔺'],['Kotak','🟦'],['Bintang','⭐'],['Hati','❤️'],['Persegi','⬛'],['Oval','🥚'],['Bulan','🌙'],['Diamond','💎'],['Jajar Genjang','🔷']]},
-Kendaraan:{q:'Kendaraan apa ini?',d:[['Mobil','🚗'],['Motor','🏍️'],['Bus','🚌'],['Pesawat','✈️'],['Kereta','🚆'],['Kapal','🚢'],['Sepeda','🚲'],['Truk','🚚'],['Ambulans','🚑'],['Pemadam','🚒']]},
-Profesi:{q:'Profesi apa ini?',d:[['Dokter','🩺'],['Guru','👩‍🏫'],['Polisi','👮'],['Pemadam','🧑‍🚒'],['Koki','👨‍🍳'],['Petani','👨‍🌾'],['Pilot','👨‍✈️'],['Tentara','🪖'],['Perawat','👩‍⚕️'],['Penyanyi','🎤']]},
-Sayur:{q:'Sayur apa ini?',d:[['Wortel','🥕'],['Tomat','🍅'],['Jagung','🌽'],['Brokoli','🥦'],['Terong','🍆'],['Kentang','🥔'],['Timun','🥒'],['Cabai','🌶️'],['Bawang','🧅'],['Kubis','🥬']]},
-Musik:{q:'Alat musik apa ini?',d:[['Gitar','🎸'],['Drum','🥁'],['Piano','🎹'],['Biola','🎻'],['Terompet','🎺'],['Suling','🪈'],['Mikrofon','🎤'],['Radio','📻'],['Lonceng','🔔'],['Musik','🎵']]},
-Rumah:{q:'Benda apa ini?',d:[['Kasur','🛏️'],['Kursi','🪑'],['Lampu','💡'],['Jam','⏰'],['Kunci','🔑'],['Sapu','🧹'],['Sabun','🧼'],['Handuk','🧺'],['TV','📺'],['Pintu','🚪']]},
-Cuaca:{q:'Cuaca apa ini?',d:[['Cerah','☀️'],['Hujan','🌧️'],['Pelangi','🌈'],['Berawan','☁️'],['Badai','⛈️'],['Salju','❄️'],['Berangin','🌬️'],['Malam','🌙'],['Panas','🔥'],['Bintang','⭐']]},
-Olahraga:{q:'Olahraga apa ini?',d:[['Sepak Bola','⚽'],['Basket','🏀'],['Renang','🏊'],['Bulu Tangkis','🏸'],['Tenis','🎾'],['Lari','🏃'],['Sepeda','🚲'],['Tinju','🥊'],['Skateboard','🛹'],['Golf','⛳']]},
-English:{q:'Letter ? is for what word?',d:[['APPLE','A'],['BALL','B'],['CAT','C'],['DOG','D'],['ELEPHANT','E'],['FISH','F'],['GRAPE','G'],['HORSE','H'],['ICE CREAM','I'],['JUICE','J'],['KITE','K'],['LION','L'],['MONKEY','M'],['NOSE','N'],['ORANGE','O'],['PENGUIN','P'],['QUEEN','Q'],['RABBIT','R'],['SUN','S'],['TIGER','T'],['UMBRELLA','U'],['VIOLIN','V'],['WHALE','W'],['BOX','X'],['YO-YO','Y'],['ZEBRA','Z']]},
-Matematika:{q:'Ayo hitung pake jari!',d:[]}
-};
-let icons={Angka:'🔢',Huruf:'🔤',Warna:'🎨',Hewan:'🐶',Buah:'🍎',Bentuk:'🔺',Kendaraan:'🚗',Profesi:'🩺',Sayur:'🥕',Musik:'🎸',Rumah:'🏠',Cuaca:'☀️',Olahraga:'⚽',English:'🇬🇧',Matematika:'🧮',Memory:'🃏'};
-document.getElementById('grid').innerHTML=Object.keys(ALL).map(k=>`<button class="menu-btn" onclick="start('${k}')">${icons[k]}<br>${k}</button>`).join('')+`<button class="menu-btn" onclick="start('Memory')">🃏<br>Memory</button>`;
-function start(k){cur=k;document.getElementById('menu').style.display='none';if(k==='Memory'){document.getElementById('game').style.display='none';document.getElementById('mem').style.display='block';acakMem();return;}score=0;document.getElementById('score').innerText='Skor: 0 ⭐';document.getElementById('mem').style.display='none';document.getElementById('game').style.display='block';next();}
+var score=0;var ans='';var ac=null;var cur='';
+var ALL={};
+ALL.Angka={q:'Angka berapa ini?',d:[['0','0'],['1','1'],['2','2'],['3','3'],['4','4'],['5','5'],['6','6'],['7','7'],['8','8'],['9','9']]};
+ALL.Huruf={q:'Huruf apa ini?',d:[['A','A'],['B','B'],['C','C'],['D','D'],['E','E'],['F','F'],['G','G'],['H','H'],['I','I'],['J','J']]};
+ALL.Warna={q:'Warna apa ini?',d:[['Merah','🔴'],['Kuning','🟡'],['Hijau','🟢'],['Biru','🔵'],['Ungu','🟣'],['Orange','🟠'],['Hitam','⚫'],['Putih','⚪'],['Pink','🩷'],['Coklat','🟤']]};
+ALL.Hewan={q:'Hewan apa ini?',d:[['Anjing','🐶'],['Kucing','🐱'],['Sapi','🐄'],['Ayam','🐔'],['Bebek','🦆'],['Gajah','🐘'],['Singa','🦁'],['Kuda','🐴'],['Kelinci','🐰'],['Monyet','🐵']]};
+ALL.Buah={q:'Buah apa ini?',d:[['Apel','🍎'],['Pisang','🍌'],['Jeruk','🍊'],['Anggur','🍇'],['Mangga','🥭'],['Stroberi','🍓'],['Semangka','🍉'],['Nanas','🍍'],['Pir','🍐'],['Lemon','🍋']]};
+ALL.Bentuk={q:'Bentuk apa ini?',d:[['Lingkaran','🔴'],['Segitiga','🔺'],['Kotak','🟦'],['Bintang','⭐'],['Hati','❤️'],['Persegi','⬛'],['Oval','🥚'],['Bulan','🌙'],['Diamond','💎'],['Jajar Genjang','🔷']]};
+ALL.Kendaraan={q:'Kendaraan apa ini?',d:[['Mobil','🚗'],['Motor','🏍️'],['Bus','🚌'],['Pesawat','✈️'],['Kereta','🚆'],['Kapal','🚢'],['Sepeda','🚲'],['Truk','🚚'],['Ambulans','🚑'],['Pemadam','🚒']]};
+ALL.Profesi={q:'Profesi apa ini?',d:[['Dokter','🩺'],['Guru','👩‍🏫'],['Polisi','👮'],['Pemadam','🧑‍🚒'],['Koki','👨‍🍳'],['Petani','👨‍🌾'],['Pilot','👨‍✈️'],['Tentara','🪖'],['Perawat','👩‍⚕️'],['Penyanyi','🎤']]};
+ALL.Sayur={q:'Sayur apa ini?',d:[['Wortel','🥕'],['Tomat','🍅'],['Jagung','🌽'],['Brokoli','🥦'],['Terong','🍆'],['Kentang','🥔'],['Timun','🥒'],['Cabai','🌶️'],['Bawang','🧅'],['Kubis','🥬']]};
+ALL.Musik={q:'Alat musik apa ini?',d:[['Gitar','🎸'],['Drum','🥁'],['Piano','🎹'],['Biola','🎻'],['Terompet','🎺'],['Suling','🪈'],['Mikrofon','🎤'],['Radio','📻'],['Lonceng','🔔'],['Musik','🎵']]};
+ALL.Rumah={q:'Benda apa ini?',d:[['Kasur','🛏️'],['Kursi','🪑'],['Lampu','💡'],['Jam','⏰'],['Kunci','🔑'],['Sapu','🧹'],['Sabun','🧼'],['Handuk','🧺'],['TV','📺'],['Pintu','🚪']]};
+ALL.Cuaca={q:'Cuaca apa ini?',d:[['Cerah','☀️'],['Hujan','🌧️'],['Pelangi','🌈'],['Berawan','☁️'],['Badai','⛈️'],['Salju','❄️'],['Berangin','🌬️'],['Malam','🌙'],['Panas','🔥'],['Bintang','⭐']]};
+ALL.Olahraga={q:'Olahraga apa ini?',d:[['Sepak Bola','⚽'],['Basket','🏀'],['Renang','🏊'],['Bulu Tangkis','🏸'],['Tenis','🎾'],['Lari','🏃'],['Sepeda','🚲'],['Tinju','🥊'],['Skateboard','🛹'],['Golf','⛳']]};
+ALL.English={q:'Letter ? is for what word?',d:[['APPLE','A'],['BALL','B'],['CAT','C'],['DOG','D'],['ELEPHANT','E'],['FISH','F'],['GRAPE','G'],['HORSE','H'],['ICE CREAM','I'],['JUICE','J']]};
+ALL.Matematika={q:'Ayo hitung pake jari!',d:[]};
+var icons={Angka:'🔢',Huruf:'🔤',Warna:'🎨',Hewan:'🐶',Buah:'🍎',Bentuk:'🔺',Kendaraan:'🚗',Profesi:'🩺',Sayur:'🥕',Musik:'🎸',Rumah:'🏠',Cuaca:'☀️',Olahraga:'⚽',English:'🇬🇧',Matematika:'🧮',Memory:'🃏'};
+var keys=['Angka','Huruf','Warna','Hewan','Buah','Bentuk','Kendaraan','Profesi','Sayur','Musik','Rumah','Cuaca','Olahraga','English','Matematika','Memory'];
+var gh='';
+for(var gi=0;gi<keys.length;gi++){
+gh=gh+'<button class="menu-btn" onclick="start(\''+keys[gi]+'\')">'+icons[keys[gi]]+'<br>'+keys[gi]+'</button>';
+}
+document.getElementById('grid').innerHTML=gh;
+function start(k){
+cur=k;
+document.getElementById('menu').style.display='none';
+if(k=='Memory'){document.getElementById('game').style.display='none';document.getElementById('mem').style.display='block';acakMem();return;}
+score=0;document.getElementById('score').innerText='Skor: 0';
+document.getElementById('mem').style.display='none';
+document.getElementById('game').style.display='block';
+next();
+}
 function home(){document.getElementById('menu').style.display='block';document.getElementById('game').style.display='none';document.getElementById('mem').style.display='none';}
-function bunyi(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();let o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0.3,ac.currentTime);o.start();o.stop(ac.currentTime+0.3);}catch(e){}}
-function ngomong(t){try{let u=new SpeechSynthesisUtterance(t);u.lang=(cur==='English'?'en-US':'id-ID');speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
-let hewan=['🐶','🐱','🐮','🐔','🦁','🐸'];
-let kartu=[],buka=[],ketemu=0,lock=false;
-function acakMem(){kartu=[...hewan,...hewan].sort(()=>Math.random()-.5);buka=[];ketemu=0;lock=false;document.getElementById('mscore').innerText='Pasangan Ketemu: 0 / 6 ⭐';document.getElementById('mmsg').innerText='Pencet kartunya yuk!';document.getElementById('mgrid').innerHTML=kartu.map((e,i)=>`<button class="kartu" id="k${i}" onclick="klikMem(${i})">❓</button>`).join('');}
-function klikMem(i){if(lock)return;let el=document.getElementById('k'+i);if(el.classList.contains('buka')||el.classList.contains('benar'))return;el.innerText=kartu[i];el.classList.add('buka');buka.push(i);bunyi(600);if(buka.length==2){lock=true;let a=buka[0],b=buka[1];if(kartu[a]==kartu[b]){setTimeout(()=>{document.getElementById('k'+a).classList.add('benar');document.getElementById('k'+b).classList.add('benar');ketemu++;document.getElementById('mscore').innerText='Pasangan Ketemu: '+ketemu+' / 6 ⭐';document.getElementById('mmsg').innerText='🎉 YEAY! Ketemu pasangannya!';bunyi(880);setTimeout(()=>bunyi(1200),200);ngomong('Yeay ketemu!');buka=[];lock=false;if(ketemu==6){document.getElementById('mmsg').innerText='🏆 HEBAT! Semua ketemu!';ngomong('Hebat semua ketemu!');}},500);}else{setTimeout(()=>{document.getElementById('k'+a).innerText='❓';document.getElementById('k'+b).innerText='❓';document.getElementById('k'+a).classList.remove('buka');document.getElementById('k'+b).classList.remove('buka');document.getElementById('mmsg').innerText='Coba lagi yuk! 💪';bunyi(200);buka=[];lock=false;},800);}}}
+function bunyi(f){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();}var o=ac.createOscillator();var g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0.3,ac.currentTime);o.start();o.stop(ac.currentTime+0.3);}catch(e){}}
+function ngomong(t){try{var u=new SpeechSynthesisUtterance(t);u.lang=(cur=='English'?'en-US':'id-ID');speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+var hewan=['🐶','🐱','🐮','🐔','🦁','🐸'];
+var kartu=[];var buka2=[];var ketemu=0;var lock=false;
+function acakMem(){
+kartu=['🐶','🐱','🐮','🐔','🦁','🐸','🐶','🐱','🐮','🐔','🦁','🐸'];
+for(var i=kartu.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=kartu[i];kartu[i]=kartu[j];kartu[j]=tmp;}
+buka2=[];ketemu=0;lock=false;
+document.getElementById('mscore').innerText='Pasangan Ketemu: 0 / 6';
+document.getElementById('mmsg').innerText='Pencet kartunya yuk!';
+var h='';
+for(var x=0;x<kartu.length;x++){h=h+'<button class="kartu" id="k'+x+'" onclick="klikMem('+x+')">?</button>';}
+document.getElementById('mgrid').innerHTML=h;
+}
+function klikMem(i){
+if(lock){return;}
+var el=document.getElementById('k'+i);
+if(el.className.indexOf('buka')>-1||el.className.indexOf('benar')>-1){return;}
+el.innerText=kartu[i];el.className='kartu buka';
+buka2.push(i);bunyi(600);
+if(buka2.length==2){
+lock=true;
+var a=buka2[0];var b=buka2[1];
+if(kartu[a]==kartu[b]){
+setTimeout(function(){
+document.getElementById('k'+a).className='kartu benar';
+document.getElementById('k'+b).className='kartu benar';
+ketemu++;
+document.getElementById('mscore').innerText='Pasangan Ketemu: '+ketemu+' / 6';
+document.getElementById('mmsg').innerText='YEAY! Ketemu pasangannya!';
+bunyi(880);ngomong('Yeay ketemu!');
+buka2=[];lock=false;
+if(ketemu==6){document.getElementById('mmsg').innerText='HEBAT! Semua ketemu!';}
+},500);
+}else{
+setTimeout(function(){
+document.getElementById('k'+a).innerText='?';
+document.getElementById('k'+b).innerText='?';
+document.getElementById('k'+a).className='kartu';
+document.getElementById('k'+b).className='kartu';
+document.getElementById('mmsg').innerText='Coba lagi yuk!';
+bunyi(200);buka2=[];lock=false;
+},800);
+}
+}
+}
 function next(){
-if(cur==='Matematika'){
-let a=Math.floor(Math.random()*10)+1;let b=Math.floor(Math.random()*10)+1;let jawab=a+b;ans=String(jawab);
-let pe=document.getElementById('p');pe.style.fontSize='64px';pe.innerText=a+' + '+b+' = ?';
+if(cur=='Matematika'){
+var a=Math.floor(Math.random()*10)+1;
+var b=Math.floor(Math.random()*10)+1;
+var jawab=a+b;ans=String(jawab);
+var pe=document.getElementById('p');pe.style.fontSize='64px';pe.innerText=a+' + '+b+' = ?';
 document.getElementById('q').innerText=a+' ditambah '+b+' berapa ya?';
 document.getElementById('msg').innerText='';
-let o=[String(jawab)];while(o.length<3){let r=jawab+Math.floor(Math.random()*5)-2;if(r<0)r=jawab+2;let rs=String(r);if(!o.includes(rs))o.push(rs);}
-o.sort(()=>Math.random()-.5);
-document.getElementById('opts').innerHTML=o.map(x=>`<button onclick="check('${x}')">${x}</button>`).join('');
+var o=[String(jawab)];
+while(o.length<3){
+var r=jawab+Math.floor(Math.random()*5)-2;
+if(r<0){r=jawab+2;}
+var rs=String(r);
+if(o.indexOf(rs)==-1){o.push(rs);}
+}
+for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=o[i];o[i]=o[j];o[j]=tmp;}
+var h='';
+for(var x=0;x<o.length;x++){h=h+'<button onclick="check(\''+o[x]+'\')">'+o[x]+'</button>';}
+document.getElementById('opts').innerHTML=h;
 return;
 }
-let d=ALL[cur].d;let w=d[Math.floor(Math.random()*d.length)];ans=w[0];let pe=document.getElementById('p');pe.style.fontSize='110px';pe.innerText=w[1];document.getElementById('q').innerText=ALL[cur].q;document.getElementById('msg').innerText='';let o=[w];while(o.length<3){let r=d[Math.floor(Math.random()*d.length)];if(!o.includes(r))o.push(r);}o.sort(()=>Math.random()-.5);document.getElementById('opts').innerHTML=o.map(x=>`<button onclick="check('${x[0]}')">${x[0]}</button>`).join('');}
-function check(n){if(n===ans){score+=10;document.getElementById('msg').innerText=(cur==='English'?'🎉 CORRECT! This is '+ans+'!':cur==='Matematika'?'🎉 BENAR! Kamu pintar berhitung!':'🎉 BENAR! Ini '+ans+'!');document.getElementById('score').innerText='Skor: '+score+' ⭐';bunyi(880);setTimeout(()=>bunyi(1200),200);ngomong(cur==='English'?'Correct! Great job! '+ans:cur==='Matematika'?'Benar! Kamu pintar berhitung!':'Benar! Ini '+ans);setTimeout(next,1000);}else{document.getElementById('msg').innerText=(cur==='English'?'Try again! 💪':cur==='Matematika'?'Coba lagi! Hitung pake jari 💪':'Coba lagi yuk! 💪');bunyi(200);ngomong(cur==='English'?'Try again':cur==='Matematika'?'Coba lagi ya, hitung pake jari':'Coba lagi yuk');}}
-</script></body></html>
+var d=ALL[cur].d;
+var w=d[Math.floor(Math.random()*d.length)];
+ans=w[0];
+var pe2=document.getElementById('p');pe2.style.fontSize='110px';pe2.innerText=w[1];
+document.getElementById('q').innerText=ALL[cur].q;
+document.getElementById('msg').innerText='';
+var o2=[w];
+while(o2.length<3){
+var r2=d[Math.floor(Math.random()*d.length)];
+var ada=false;
+for(var z=0;z<o2.length;z++){if(o2[z]==r2){ada=true;}}
+if(!ada){o2.push(r2);}
+}
+for(var i2=o2.length-1;i2>0;i2--){var j2=Math.floor(Math.random()*(i2+1));var tmp2=o2[i2];o2[i2]=o2[j2];o2[j2]=tmp2;}
+var h2='';
+for(var x2=0;x2<o2.length;x2++){h2=h2+'<button onclick="check(\''+o2[x2][0]+'\')">'+o2[x2][0]+'</button>';}
+document.getElementById('opts').innerHTML=h2;
+}
+function check(n){
+if(n==ans){
+score=score+10;
+document.getElementById('msg').innerText='BENAR! Ini '+ans+'!';
+document.getElementById('score').innerText='Skor: '+score;
+bunyi(880);ngomong('Benar! Ini '+ans);
+setTimeout(next,1000);
+}else{
+document.getElementById('msg').innerText='Coba lagi yuk!';
+bunyi(200);ngomong('Coba lagi yuk');
+}
+}
+</script>
+</body>
+</html>
