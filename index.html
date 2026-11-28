@@ -24,7 +24,28 @@ document.getElementById('salah').innerText='❌ Kode salah! Cek chat Shopee ya!'
 }
 }
 </script>
-<div id="menu" class="card"><h1>🌟 CERDAS CERIA KIDS 🌟</h1><p>Pilih Game Yuk!</p><div class="grid" id="grid"></div></div>
+<div id="lock" class="card">
+<h1>🔒 CERDAS CERIA KIDS</h1>
+<p>Masukkan Kode Akses dari Shopee ya!</p>
+<input id="kode" placeholder="Contoh: CERDAS-A1" style="font-size:20px;padding:12px;width:90%;text-align:center;border-radius:15px;border:2px solid #F59E0B">
+<br><br>
+<button onclick="buka()">🔓 BUKA GAME</button>
+<p id="salah" style="color:red"></p>
+<p style="font-size:13px">Belum punya kode? Order di Shopee dulu ya!</p>
+</div>
+<script>
+function buka(){
+let k=document.getElementById('kode').value.trim().toUpperCase();
+let daftar=['CERDAS-A1','CERDAS-B2','CERDAS-C3','CERDAS-DEMO'];
+if(daftar.includes(k)){
+document.getElementById('lock').style.display='none';
+document.getElementById('menu').style.display='block';
+}else{
+document.getElementById('salah').innerText='❌ Kode salah! Cek chat Shopee ya!';
+}
+}
+</script>  
+<div id="menu" class="card" style="display:none"> 🌟 CERDAS CERIA KIDS 🌟</h1><p>Pilih Game Yuk!</p><div class="grid" id="grid"></div></div>
 <div id="game" class="card" style="display:none"><div id="score">Skor: 0 ⭐</div><div class="p" id="p"></div><p id="q"></p><div id="opts"></div><p id="msg"></p><button onclick="bunyi(880)">🔊 Bunyiin</button><button onclick="next()">Soal Berikutnya ➡️</button><button class="back" onclick="home()">🏠 Kembali ke Menu</button></div>
 <div id="mem" class="card" style="display:none"><h2>🃏 Cari Pasangan!</h2><div id="mscore">Pasangan Ketemu: 0 / 6 ⭐</div><div class="grid" id="mgrid" style="grid-template-columns:repeat(4,1fr);margin-top:10px"></div><p id="mmsg">Pencet kartunya yuk!</p><button onclick="acakMem()">🔄 Main Lagi</button><button class="back" onclick="home()">🏠 Kembali ke Menu</button></div>
 <script>
