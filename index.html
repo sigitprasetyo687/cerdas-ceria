@@ -69,7 +69,7 @@ const PASSWORDS = ["syera", "syera-K7X9", "syera-Q2M8", "syera-Z9P4", "syera-B5T
 let skorTotal=0, skorGame=0;
 function cekPassword(){
   let p=document.getElementById('passInput').value;
-  if(PASSWORDS.includes(p)){
+  if(PASSWORDS.map(x=>x.toLowerCase()).includes(p.toLowerCase().trim())){
     document.getElementById('lockScreen').style.display='none';
     bicara("Halo Syera! Selamat bermain!");
   } else {
