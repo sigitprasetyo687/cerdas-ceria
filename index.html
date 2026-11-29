@@ -34,7 +34,7 @@ body{background:#FFE066;min-height:100vh;padding:12px}
 <div id="lockScreen">
   <div class="lockBox">
     <div style="font-size:70px">🔒</div>
-    <div style="font-size:26px;font-weight:900;color:#FF6B9D">HALO SYERA!</div>
+    <div style="font-size:26px;font-weight:900;color:#FF6B9D">HALO SIGIT!</div>
     <div style="font-weight:800;color:#666;margin:5px 0">Masukin Password Dulu Ya!</div>
     <input type="password" id="passInput" placeholder="Password...">
     <button class="lockBtn" onclick="cekPassword()">MASUK 🚀</button>
@@ -49,7 +49,7 @@ body{background:#FFE066;min-height:100vh;padding:12px}
   <div class="sub">Kamu Pintar Hari Ini 🌟 - 16 GAME!</div>
   <div class="karakter">👧🏻</div>
   <div class="grid" id="menuGrid"></div>
-  <div class="footer">CERDAS CERIA KIDS - Buat Syera ❤️<br>Skor: <span id="skorTotal">0</span> ⭐</div>
+  <div class="footer">CERDAS CERIA KIDS - Buat SIGIT ❤️<br>Skor: <span id="skorTotal">0</span> ⭐</div>
 </div>
 
 <!-- GAME -->
@@ -71,7 +71,7 @@ function cekPassword(){
   let p=document.getElementById('passInput').value;
   if(PASSWORDS.map(x=>x.toLowerCase()).includes(p.toLowerCase().trim())){
     document.getElementById('lockScreen').style.display='none';
-    bicara("Halo Syera! Selamat bermain!");
+    bicara("Halo SIGIT! Selamat bermain!");
   } else {
     document.getElementById('passSalah').innerText="Password Salah! Coba lagi ya!";
   }
