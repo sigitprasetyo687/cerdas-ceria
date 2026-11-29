@@ -39,7 +39,7 @@ body{background:#FFE066;min-height:100vh;padding:12px}
     <input type="password" id="passInput" placeholder="Password...">
     <button class="lockBtn" onclick="cekPassword()">MASUK 🚀</button>
     <div id="passSalah" style="color:red;font-weight:900;margin-top:10px"></div>
-    <div style="margin-top:12px;font-size:13px;color:#999">Password: syera</div>
+    <div style="margin-top:12px;font-size:13px;color:#999">Masukkan password sesuai variasi Shopee kamu</div>
   </div>
 </div>
 
@@ -64,12 +64,12 @@ body{background:#FFE066;min-height:100vh;padding:12px}
 
 <script>
 // === GANTI PASSWORD DI SINI BEB ===
-const PASSWORD = "syera";
+const PASSWORDS = ["syera", "syera-K7X9", "syera-Q2M8", "syera-Z9P4", "syera-B5T2", "syera-M3R7"];
 
 let skorTotal=0, skorGame=0;
 function cekPassword(){
   let p=document.getElementById('passInput').value;
-  if(p===PASSWORD){
+  if(PASSWORDS.includes(p)){
     document.getElementById('lockScreen').style.display='none';
     bicara("Halo Syera! Selamat bermain!");
   } else {
