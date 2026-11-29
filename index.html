@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HALO SYERA! - 16 GAME</title>
+<title>HALO SYERA!</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Comic Sans MS',cursive}
 body{background:#FFE066;min-height:100vh;padding:12px}
-.halo{background:#FFD93D;color:#FF6B9D;font-size:36px;font-weight:900;padding:8px 22px;border-radius:50px;border:5px solid #FF6B9D;display:inline-block;box-shadow:0 6px 0 #E91E63;text-shadow:2px 2px 0 #fff}
+.halo{background:#FFD93D;color:#FF6B9D;font-size:36px;font-weight:900;padding:8px 22px;border-radius:50px;border:5px solid #FF6B9D;display:inline-block;box-shadow:0 6px 0 #E91E63}
 .sub{background:#fff;color:#FF6B9D;font-weight:800;display:inline-block;padding:6px 18px;border-radius:20px;margin-top:8px;font-size:16px;border:3px solid #FF6B9D}
-.karakter{font-size:90px;text-align:center;margin:4px 0}
+.karakter{font-size:90px;text-align:center}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;max-width:430px;margin:10px auto}
 .btn{border:none;border-radius:20px;padding:15px 6px;color:#fff;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.2)}
 .btn:active{transform:translateY(4px)}
@@ -21,9 +21,29 @@ body{background:#FFE066;min-height:100vh;padding:12px}
 .footer{text-align:center;font-weight:800;color:#7A5A00;margin-top:8px}
 .hidden{display:none}
 .c1{background:#4D96FF}.c2{background:#9B5DE5}.c3{background:#F15BB5}.c4{background:#00BBF9}.c5{background:#FEE440;color:#7A5A00}.c6{background:#FF6B35}.c7{background:#00F5D4;color:#00695C}.c8{background:#FF9F1C}.c9{background:#E63946}.c10{background:#2A9D8F}.c11{background:#7209B7}.c12{background:#3A86FF}.c13{background:#FB5607}.c14{background:#FF006E}.c15{background:#06D6A0}.c16{background:#8338EC}
+/* LAYAR PASSWORD */
+#lockScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:#FFE066;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
+.lockBox{background:#fff;border:4px solid #FF6B9D;border-radius:30px;padding:25px;width:100%;max-width:350px;box-shadow:0 10px 0 rgba(0,0,0,.1)}
+.lockBox input{width:100%;padding:14px;font-size:20px;text-align:center;border-radius:15px;border:3px solid #FFD93D;margin:12px 0;font-family:'Comic Sans MS';font-weight:900}
+.lockBtn{width:100%;background:#FF6B9D;color:#fff;border:none;padding:14px;border-radius:20px;font-weight:900;font-size:18px;box-shadow:0 6px 0 #C2185B}
 </style>
 </head>
 <body>
+
+<!-- LAYAR PASSWORD -->
+<div id="lockScreen">
+  <div class="lockBox">
+    <div style="font-size:70px">🔒</div>
+    <div style="font-size:26px;font-weight:900;color:#FF6B9D">HALO SYERA!</div>
+    <div style="font-weight:800;color:#666;margin:5px 0">Masukin Password Dulu Ya!</div>
+    <input type="password" id="passInput" placeholder="Password...">
+    <button class="lockBtn" onclick="cekPassword()">MASUK 🚀</button>
+    <div id="passSalah" style="color:red;font-weight:900;margin-top:10px"></div>
+    <div style="margin-top:12px;font-size:13px;color:#999">Password: syera</div>
+  </div>
+</div>
+
+<!-- MENU -->
 <div id="menu" style="text-align:center">
   <div class="halo">HALO SYERA!</div><br>
   <div class="sub">Kamu Pintar Hari Ini 🌟 - 16 GAME!</div>
@@ -32,6 +52,7 @@ body{background:#FFE066;min-height:100vh;padding:12px}
   <div class="footer">CERDAS CERIA KIDS - Buat Syera ❤️<br>Skor: <span id="skorTotal">0</span> ⭐</div>
 </div>
 
+<!-- GAME -->
 <div id="game" class="card hidden">
   <div style="font-weight:900;color:#E91E63">Game: <span id="judulGame"></span> | Skor: <span id="skorGame">0</span></div>
   <div class="soal" id="tampilSoal"></div>
@@ -42,7 +63,21 @@ body{background:#FFE066;min-height:100vh;padding:12px}
 </div>
 
 <script>
+// === GANTI PASSWORD DI SINI BEB ===
+const PASSWORD = "syera";
+
 let skorTotal=0, skorGame=0;
+function cekPassword(){
+  let p=document.getElementById('passInput').value;
+  if(p===PASSWORD){
+    document.getElementById('lockScreen').style.display='none';
+    bicara("Halo Syera! Selamat bermain!");
+  } else {
+    document.getElementById('passSalah').innerText="Password Salah! Coba lagi ya!";
+  }
+}
+document.getElementById('passInput').addEventListener('keypress',function(e){if(e.key==='Enter') cekPassword();});
+
 const DATA={
 ANGKA:[{q:"1 + 1 = ?",e:"🔢",o:["2","3","5","1"],a:"2"},{q:"2 + 2 = ?",e:"🔢",o:["3","4","6","2"],a:"4"},{q:"Angka setelah 5?",e:"5️⃣",o:["6","4","7","9"],a:"6"},{q:"3 + 2 = ?",e:"🍎",o:["5","4","6","3"],a:"5"},{q:"10 - 1 = ?",e:"🔟",o:["9","8","10","11"],a:"9"}],
 HURUF:[{q:"Huruf setelah A?",e:"🅰️",o:["B","C","D","Z"],a:"B"},{q:"A - B - ?",e:"🔤",o:["C","D","E","F"],a:"C"},{q:"Huruf awal BOLA?",e:"⚽",o:["B","A","C","D"],a:"B"},{q:"Huruf awal APEL?",e:"🍎",o:["A","B","C","D"],a:"A"},{q:"S-Y-E-?",e:"👧",o:["R","A","E","S"],a:"R"}],
@@ -62,11 +97,8 @@ ALAM:[{q:"Ada di langit siang?",e:"☀️",o:["Matahari","Bulan","Bintang","Awan
 MAKANAN:[{q:"Makanan ini?",e:"🍚",o:["Nasi","Roti","Mie","Bakso"],a:"Nasi"},{q:"Makanan ini?",e:"🍞",o:["Roti","Nasi","Mie","Bakso"],a:"Roti"},{q:"Makanan ini?",e:"🍜",o:["Mie","Nasi","Roti","Bakso"],a:"Mie"},{q:"Makanan ini?",e:"🍩",o:["Donat","Nasi","Roti","Mie"],a:"Donat"},{q:"Makanan ini?",e:"🍦",o:["Es Krim","Nasi","Roti","Mie"],a:"Es Krim"}]
 };
 const EMOJI={ANGKA:"🔢",HURUF:"🔤",WARNA:"🎨",HEWAN:"🦁",BUAH:"🍎",BENTUK:"⭐",SAYUR:"🥕",KENDARAAN:"🚗",PROFESI:"👩‍🏫",BENDA:"✏️",MUSIK:"🎸",OLAHRAGA:"⚽","LAWAN KATA":"🔄",TUBUH:"👀",ALAM:"🌈",MAKANAN:"🍚"};
-let keys=Object.keys(DATA);
-let grid=document.getElementById('menuGrid');
-keys.forEach((k,i)=>{
-  let b=document.createElement('button'); b.className='btn c'+(i+1); b.innerText=EMOJI[k]+" "+k; b.onclick=()=>mulai(k); grid.appendChild(b);
-});
+let keys=Object.keys(DATA); let grid=document.getElementById('menuGrid');
+keys.forEach((k,i)=>{let b=document.createElement('button');b.className='btn c'+(i+1);b.innerText=EMOJI[k]+" "+k;b.onclick=()=>mulai(k);grid.appendChild(b);});
 function bicara(t){try{let u=new SpeechSynthesisUtterance(t);u.lang='id-ID';speechSynthesis.speak(u);}catch(e){}}
 function mulai(k){skorGame=0;document.getElementById('skorGame').innerText=0;document.getElementById('judulGame').innerText=k;window.kat=k;document.getElementById('menu').classList.add('hidden');document.getElementById('game').classList.remove('hidden');tampil();}
 function tampil(){let d=DATA[window.kat][Math.floor(Math.random()*5)];window.saat=d;document.getElementById('tampilSoal').innerText=d.e;document.getElementById('tanyaSoal').innerText=d.q;document.getElementById('pesan').innerText="";let w=document.getElementById('pilihan');w.innerHTML="";[...d.o].sort(()=>Math.random()-0.5).forEach(o=>{let b=document.createElement('button');b.className='pil';b.innerText=o;b.onclick=()=>cek(o);w.appendChild(b);});bicara(d.q);}
