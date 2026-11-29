@@ -3,154 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HALO SYERA!</title>
+<title>HALO SYERA! - 16 GAME</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Comic Sans MS',cursive}
-body{background:#FFE066;min-height:100vh;padding:15px}
-.deco{position:fixed;font-size:28px;z-index:0}
-.halo{background:#FFD93D;color:#FF6B9D;font-size:38px;font-weight:900;padding:8px 22px;border-radius:50px;border:5px solid #FF6B9D;display:inline-block;box-shadow:0 6px 0 #E91E63;text-shadow:2px 2px 0 #fff}
-.sub{background:#fff;color:#FF6B9D;font-weight:800;display:inline-block;padding:6px 18px;border-radius:20px;margin-top:10px;font-size:17px;border:3px solid #FF6B9D}
-.karakter{font-size:100px;text-align:center;margin:5px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;max-width:420px;margin:10px auto;position:relative;z-index:2}
-.btn{border:none;border-radius:22px;padding:18px 8px;color:#fff;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 7px 0 rgba(0,0,0,.2)}
-.btn:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
-.biru{background:#4D96FF}.ungu{background:#9B5DE5}.pink{background:#F15BB5}.cyan{background:#00BBF9}.kuning{background:#FEE440;color:#7A5A00}.oren{background:#FF6B35}
-.card{background:#fff;border-radius:25px;padding:20px;max-width:420px;margin:15px auto;text-align:center;border:4px solid #FF6B9D;box-shadow:0 8px 0 rgba(0,0,0,.1);position:relative;z-index:2}
-.soal{font-size:70px;margin:10px 0}
-.soal-teks{font-size:24px;font-weight:900;color:#333;margin:10px 0}
-.pilihan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
-.pil{border:none;padding:15px;border-radius:18px;font-size:20px;font-weight:900;cursor:pointer;background:#FFE066;box-shadow:0 5px 0 #E6C200}
-.pil:active{transform:translateY(4px)}
-.skor{font-weight:900;color:#E91E63;font-size:18px}
-.kembali{margin-top:15px;background:#FF6B9D;color:#fff;border:none;padding:12px 20px;border-radius:20px;font-weight:900;font-size:16px;cursor:pointer;width:100%}
-.footer{text-align:center;margin-top:12px;font-weight:800;color:#7A5A00}
+body{background:#FFE066;min-height:100vh;padding:12px}
+.halo{background:#FFD93D;color:#FF6B9D;font-size:36px;font-weight:900;padding:8px 22px;border-radius:50px;border:5px solid #FF6B9D;display:inline-block;box-shadow:0 6px 0 #E91E63;text-shadow:2px 2px 0 #fff}
+.sub{background:#fff;color:#FF6B9D;font-weight:800;display:inline-block;padding:6px 18px;border-radius:20px;margin-top:8px;font-size:16px;border:3px solid #FF6B9D}
+.karakter{font-size:90px;text-align:center;margin:4px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;max-width:430px;margin:10px auto}
+.btn{border:none;border-radius:20px;padding:15px 6px;color:#fff;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.btn:active{transform:translateY(4px)}
+.card{background:#fff;border-radius:25px;padding:18px;max-width:430px;margin:12px auto;text-align:center;border:4px solid #FF6B9D}
+.soal{font-size:65px}.soal-teks{font-size:22px;font-weight:900;margin:8px 0}
+.pilihan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pil{border:none;padding:14px;border-radius:16px;font-size:18px;font-weight:900;cursor:pointer;background:#FFE066;box-shadow:0 5px 0 #E6C200}
+.kembali{margin-top:14px;background:#FF6B9D;color:#fff;border:none;padding:12px;border-radius:20px;font-weight:900;width:100%;font-size:16px}
+.footer{text-align:center;font-weight:800;color:#7A5A00;margin-top:8px}
 .hidden{display:none}
+.c1{background:#4D96FF}.c2{background:#9B5DE5}.c3{background:#F15BB5}.c4{background:#00BBF9}.c5{background:#FEE440;color:#7A5A00}.c6{background:#FF6B35}.c7{background:#00F5D4;color:#00695C}.c8{background:#FF9F1C}.c9{background:#E63946}.c10{background:#2A9D8F}.c11{background:#7209B7}.c12{background:#3A86FF}.c13{background:#FB5607}.c14{background:#FF006E}.c15{background:#06D6A0}.c16{background:#8338EC}
 </style>
 </head>
 <body>
-<div class="deco" style="top:10px;left:10px">🎈</div><div class="deco" style="top:80px;right:15px">⭐</div><div class="deco" style="top:150px;left:15px">🌈</div>
-
-<!-- MENU -->
-<div id="menu" style="text-align:center;position:relative;z-index:2">
+<div id="menu" style="text-align:center">
   <div class="halo">HALO SYERA!</div><br>
-  <div class="sub">Kamu Pintar Hari Ini 🌟</div>
+  <div class="sub">Kamu Pintar Hari Ini 🌟 - 16 GAME!</div>
   <div class="karakter">👧🏻</div>
-  <div class="grid">
-    <button class="btn biru" onclick="mulai('ANGKA')">🔢 ANGKA</button>
-    <button class="btn ungu" onclick="mulai('HURUF')">🔤 HURUF</button>
-    <button class="btn pink" onclick="mulai('WARNA')">🎨 WARNA</button>
-    <button class="btn cyan" onclick="mulai('HEWAN')">🦁 HEWAN</button>
-    <button class="btn kuning" onclick="mulai('BUAH')">🍎 BUAH</button>
-    <button class="btn oren" onclick="mulai('BENTUK')">⭐ BENTUK</button>
-  </div>
-  <div class="footer">CERDAS CERIA KIDS - Buat Syera ❤️</div>
-  <div style="margin-top:8px;font-weight:800">Skor: <span id="skorTotal">0</span> ⭐</div>
+  <div class="grid" id="menuGrid"></div>
+  <div class="footer">CERDAS CERIA KIDS - Buat Syera ❤️<br>Skor: <span id="skorTotal">0</span> ⭐</div>
 </div>
 
-<!-- GAME -->
 <div id="game" class="card hidden">
-  <div class="skor">Game: <span id="judulGame"></span> | Skor: <span id="skorGame">0</span></div>
-  <div class="soal" id="tampilSoal">❓</div>
+  <div style="font-weight:900;color:#E91E63">Game: <span id="judulGame"></span> | Skor: <span id="skorGame">0</span></div>
+  <div class="soal" id="tampilSoal"></div>
   <div class="soal-teks" id="tanyaSoal"></div>
   <div class="pilihan" id="pilihan"></div>
-  <div id="pesan" style="margin-top:15px;font-weight:900;font-size:20px;color:#00BBF9;min-height:28px"></div>
+  <div id="pesan" style="margin-top:12px;font-weight:900;font-size:19px;color:#00BBF9;min-height:26px"></div>
   <button class="kembali" onclick="keMenu()">🏠 KEMBALI KE MENU</button>
 </div>
 
 <script>
-let skorTotal = 0;
-let skorGame = 0;
-let dataGame = {};
-let kunci = "";
-
-const DATA = {
-  ANGKA: [
-    {q:"1 + 1 = ?", emoji:"🔢", opts:["2","3","5","1"], ans:"2"},
-    {q:"2 + 2 = ?", emoji:"🔢", opts:["3","4","6","2"], ans:"4"},
-    {q:"Angka setelah 5?", emoji:"5️⃣", opts:["6","4","7","9"], ans:"6"},
-    {q:"3 + 1 = ?", emoji:"🍎🍎🍎", opts:["4","5","3","2"], ans:"4"},
-    {q:"Angka sebelum 10?", emoji:"🔟", opts:["9","11","8","10"], ans:"9"}
-  ],
-  HURUF: [
-    {q:"Huruf setelah A?", emoji:"🅰️", opts:["B","C","D","Z"], ans:"B"},
-    {q:"A - B - ?", emoji:"🔤", opts:["C","D","E","F"], ans:"C"},
-    {q:"Huruf awal BOLA?", emoji:"⚽", opts:["B","A","C","D"], ans:"B"},
-    {q:"Huruf awal APEL?", emoji:"🍎", opts:["A","B","C","D"], ans:"A"},
-    {q:"S - Y - E - ?", emoji:"👧", opts:["R","A","E","S"], ans:"R"}
-  ],
-  WARNA: [
-    {q:"Warna Apel ini?", emoji:"🍎", opts:["Merah","Biru","Hijau","Kuning"], ans:"Merah"},
-    {q:"Warna Pisang?", emoji:"🍌", opts:["Kuning","Merah","Ungu","Hitam"], ans:"Kuning"},
-    {q:"Warna Langit?", emoji:"☁️", opts:["Biru","Merah","Pink","Hitam"], ans:"Biru"},
-    {q:"Warna Daun?", emoji:"🌿", opts:["Hijau","Merah","Kuning","Pink"], ans:"Hijau"},
-    {q:"Warna Matahari?", emoji:"☀️", opts:["Kuning","Biru","Ungu","Hijau"], ans:"Kuning"}
-  ],
-  HEWAN: [
-    {q:"Hewan ini?", emoji:"🦁", opts:["Singa","Kucing","Anjing","Sapi"], ans:"Singa"},
-    {q:"Hewan ini?", emoji:"🐱", opts:["Kucing","Singa","Ayam","Bebek"], ans:"Kucing"},
-    {q:"Suara Moo?", emoji:"🐄", opts:["Sapi","Kucing","Ayam","Kuda"], ans:"Sapi"},
-    {q:"Hewan ini?", emoji:"🐘", opts:["Gajah","Kuda","Sapi","Ayam"], ans:"Gajah"},
-    {q:"Hewan ini?", emoji:"🐶", opts:["Anjing","Kucing","Sapi","Ayam"], ans:"Anjing"}
-  ],
-  BUAH: [
-    {q:"Buah ini?", emoji:"🍎", opts:["Apel","Pisang","Jeruk","Mangga"], ans:"Apel"},
-    {q:"Buah ini?", emoji:"🍌", opts:["Pisang","Apel","Anggur","Jeruk"], ans:"Pisang"},
-    {q:"Buah ini?", emoji:"🍊", opts:["Jeruk","Apel","Pisang","Mangga"], ans:"Jeruk"},
-    {q:"Buah ini?", emoji:"🥭", opts:["Mangga","Apel","Pisang","Jeruk"], ans:"Mangga"},
-    {q:"Buah ini?", emoji:"🍇", opts:["Anggur","Apel","Jeruk","Pisang"], ans:"Anggur"}
-  ],
-  BENTUK: [
-    {q:"Bentuk ini?", emoji:"⭐", opts:["Bintang","Lingkaran","Kotak","Segitiga"], ans:"Bintang"},
-    {q:"Bentuk ini?", emoji:"🔴", opts:["Lingkaran","Kotak","Bintang","Segitiga"], ans:"Lingkaran"},
-    {q:"Bentuk ini?", emoji:"🟦", opts:["Kotak","Bintang","Lingkaran","Segitiga"], ans:"Kotak"},
-    {q:"Bentuk ini?", emoji:"🔺", opts:["Segitiga","Kotak","Bintang","Lingkaran"], ans:"Segitiga"},
-    {q:"Bentuk ini?", emoji:"❤️", opts:["Hati","Kotak","Bintang","Lingkaran"], ans:"Hati"}
-  ]
+let skorTotal=0, skorGame=0;
+const DATA={
+ANGKA:[{q:"1 + 1 = ?",e:"🔢",o:["2","3","5","1"],a:"2"},{q:"2 + 2 = ?",e:"🔢",o:["3","4","6","2"],a:"4"},{q:"Angka setelah 5?",e:"5️⃣",o:["6","4","7","9"],a:"6"},{q:"3 + 2 = ?",e:"🍎",o:["5","4","6","3"],a:"5"},{q:"10 - 1 = ?",e:"🔟",o:["9","8","10","11"],a:"9"}],
+HURUF:[{q:"Huruf setelah A?",e:"🅰️",o:["B","C","D","Z"],a:"B"},{q:"A - B - ?",e:"🔤",o:["C","D","E","F"],a:"C"},{q:"Huruf awal BOLA?",e:"⚽",o:["B","A","C","D"],a:"B"},{q:"Huruf awal APEL?",e:"🍎",o:["A","B","C","D"],a:"A"},{q:"S-Y-E-?",e:"👧",o:["R","A","E","S"],a:"R"}],
+WARNA:[{q:"Warna Apel?",e:"🍎",o:["Merah","Biru","Hijau","Kuning"],a:"Merah"},{q:"Warna Pisang?",e:"🍌",o:["Kuning","Merah","Ungu","Hitam"],a:"Kuning"},{q:"Warna Langit?",e:"☁️",o:["Biru","Merah","Pink","Hitam"],a:"Biru"},{q:"Warna Daun?",e:"🌿",o:["Hijau","Merah","Kuning","Pink"],a:"Hijau"},{q:"Warna Matahari?",e:"☀️",o:["Kuning","Biru","Ungu","Hijau"],a:"Kuning"}],
+HEWAN:[{q:"Hewan ini?",e:"🦁",o:["Singa","Kucing","Anjing","Sapi"],a:"Singa"},{q:"Hewan ini?",e:"🐱",o:["Kucing","Singa","Ayam","Bebek"],a:"Kucing"},{q:"Suara Moo?",e:"🐄",o:["Sapi","Kucing","Ayam","Kuda"],a:"Sapi"},{q:"Hewan ini?",e:"🐘",o:["Gajah","Kuda","Sapi","Ayam"],a:"Gajah"},{q:"Hewan ini?",e:"🐶",o:["Anjing","Kucing","Sapi","Ayam"],a:"Anjing"}],
+BUAH:[{q:"Buah ini?",e:"🍎",o:["Apel","Pisang","Jeruk","Mangga"],a:"Apel"},{q:"Buah ini?",e:"🍌",o:["Pisang","Apel","Anggur","Jeruk"],a:"Pisang"},{q:"Buah ini?",e:"🍊",o:["Jeruk","Apel","Pisang","Mangga"],a:"Jeruk"},{q:"Buah ini?",e:"🥭",o:["Mangga","Apel","Pisang","Jeruk"],a:"Mangga"},{q:"Buah ini?",e:"🍇",o:["Anggur","Apel","Jeruk","Pisang"],a:"Anggur"}],
+BENTUK:[{q:"Bentuk ini?",e:"⭐",o:["Bintang","Lingkaran","Kotak","Segitiga"],a:"Bintang"},{q:"Bentuk ini?",e:"🔴",o:["Lingkaran","Kotak","Bintang","Segitiga"],a:"Lingkaran"},{q:"Bentuk ini?",e:"🟦",o:["Kotak","Bintang","Lingkaran","Segitiga"],a:"Kotak"},{q:"Bentuk ini?",e:"🔺",o:["Segitiga","Kotak","Bintang","Lingkaran"],a:"Segitiga"},{q:"Bentuk ini?",e:"❤️",o:["Hati","Kotak","Bintang","Lingkaran"],a:"Hati"}],
+SAYUR:[{q:"Sayur ini?",e:"🥕",o:["Wortel","Bayam","Tomat","Kentang"],a:"Wortel"},{q:"Sayur ini?",e:"🍅",o:["Tomat","Wortel","Bayam","Timun"],a:"Tomat"},{q:"Sayur ini?",e:"🥦",o:["Brokoli","Wortel","Tomat","Bayam"],a:"Brokoli"},{q:"Sayur ini?",e:"🥬",o:["Sawi","Wortel","Tomat","Bayam"],a:"Sawi"},{q:"Sayur ini?",e:"🥒",o:["Timun","Wortel","Tomat","Bayam"],a:"Timun"}],
+KENDARAAN:[{q:"Kendaraan ini?",e:"🚗",o:["Mobil","Motor","Bus","Kereta"],a:"Mobil"},{q:"Kendaraan ini?",e:"🏍️",o:["Motor","Mobil","Bus","Kereta"],a:"Motor"},{q:"Kendaraan ini?",e:"🚌",o:["Bus","Mobil","Motor","Kereta"],a:"Bus"},{q:"Kendaraan ini?",e:"✈️",o:["Pesawat","Mobil","Motor","Bus"],a:"Pesawat"},{q:"Kendaraan ini?",e:"🚢",o:["Kapal","Mobil","Motor","Bus"],a:"Kapal"}],
+PROFESI:[{q:"Siapa yang mengajar?",e:"👩‍🏫",o:["Guru","Dokter","Polisi","Pilot"],a:"Guru"},{q:"Siapa yang mengobati?",e:"👩‍⚕️",o:["Dokter","Guru","Polisi","Pilot"],a:"Dokter"},{q:"Siapa yang menangkap penjahat?",e:"👮",o:["Polisi","Guru","Dokter","Pilot"],a:"Polisi"},{q:"Siapa yang masak?",e:"👩‍🍳",o:["Koki","Guru","Dokter","Polisi"],a:"Koki"},{q:"Siapa yang terbangkan pesawat?",e:"👨‍✈️",o:["Pilot","Guru","Dokter","Polisi"],a:"Pilot"}],
+BENDA:[{q:"Buat menulis?",e:"✏️",o:["Pensil","Sendok","Gunting","Sisir"],a:"Pensil"},{q:"Buat makan?",e:"🥄",o:["Sendok","Pensil","Gunting","Sisir"],a:"Sendok"},{q:"Buat memotong?",e:"✂️",o:["Gunting","Pensil","Sendok","Sisir"],a:"Gunting"},{q:"Buat menyisir?",e:"🪮",o:["Sisir","Pensil","Sendok","Gunting"],a:"Sisir"},{q:"Buat tidur?",e:"🛏️",o:["Kasur","Meja","Kursi","Pintu"],a:"Kasur"}],
+MUSIK:[{q:"Alat musik ini?",e:"🎸",o:["Gitar","Piano","Drum","Seruling"],a:"Gitar"},{q:"Alat musik ini?",e:"🎹",o:["Piano","Gitar","Drum","Seruling"],a:"Piano"},{q:"Alat musik ini?",e:"🥁",o:["Drum","Gitar","Piano","Seruling"],a:"Drum"},{q:"Alat musik ini?",e:"🎻",o:["Biola","Gitar","Piano","Drum"],a:"Biola"},{q:"Alat musik ini?",e:"🎺",o:["Terompet","Gitar","Piano","Drum"],a:"Terompet"}],
+OLAHRAGA:[{q:"Olahraga ini?",e:"⚽",o:["Sepak Bola","Bulu Tangkis","Renang","Lari"],a:"Sepak Bola"},{q:"Olahraga ini?",e:"🏸",o:["Bulu Tangkis","Sepak Bola","Renang","Lari"],a:"Bulu Tangkis"},{q:"Olahraga ini?",e:"🏊",o:["Renang","Sepak Bola","Bulu Tangkis","Lari"],a:"Renang"},{q:"Olahraga ini?",e:"🏃",o:["Lari","Sepak Bola","Renang","Bulu Tangkis"],a:"Lari"},{q:"Olahraga ini?",e:"🚴",o:["Sepeda","Sepak Bola","Renang","Lari"],a:"Sepeda"}],
+"LAWAN KATA":[{q:"Lawan PANAS?",e:"🔥",o:["Dingin","Hangat","Panas","Terang"],a:"Dingin"},{q:"Lawan BESAR?",e:"🐘",o:["Kecil","Besar","Tinggi","Panjang"],a:"Kecil"},{q:"Lawan SIANG?",e:"☀️",o:["Malam","Pagi","Sore","Siang"],a:"Malam"},{q:"Lawan TINGGI?",e:"🦒",o:["Rendah","Tinggi","Besar","Panjang"],a:"Rendah"},{q:"Lawan CEPAT?",e:"🐇",o:["Lambat","Cepat","Kencang","Kuat"],a:"Lambat"}],
+TUBUH:[{q:"Buat melihat?",e:"👀",o:["Mata","Telinga","Hidung","Mulut"],a:"Mata"},{q:"Buat mendengar?",e:"👂",o:["Telinga","Mata","Hidung","Mulut"],a:"Telinga"},{q:"Buat mencium?",e:"👃",o:["Hidung","Mata","Telinga","Mulut"],a:"Hidung"},{q:"Buat makan?",e:"👄",o:["Mulut","Mata","Telinga","Hidung"],a:"Mulut"},{q:"Buat memegang?",e:"✋",o:["Tangan","Kaki","Mata","Telinga"],a:"Tangan"}],
+ALAM:[{q:"Ada di langit siang?",e:"☀️",o:["Matahari","Bulan","Bintang","Awan"],a:"Matahari"},{q:"Ada di langit malam?",e:"🌙",o:["Bulan","Matahari","Awan","Pelangi"],a:"Bulan"},{q:"Turun saat hujan?",e:"🌧️",o:["Air Hujan","Salju","Angin","Api"],a:"Air Hujan"},{q:"Warna-warni setelah hujan?",e:"🌈",o:["Pelangi","Bulan","Matahari","Awan"],a:"Pelangi"},{q:"Tempat ikan?",e:"🌊",o:["Laut","Gunung","Hutan","Sawah"],a:"Laut"}],
+MAKANAN:[{q:"Makanan ini?",e:"🍚",o:["Nasi","Roti","Mie","Bakso"],a:"Nasi"},{q:"Makanan ini?",e:"🍞",o:["Roti","Nasi","Mie","Bakso"],a:"Roti"},{q:"Makanan ini?",e:"🍜",o:["Mie","Nasi","Roti","Bakso"],a:"Mie"},{q:"Makanan ini?",e:"🍩",o:["Donat","Nasi","Roti","Mie"],a:"Donat"},{q:"Makanan ini?",e:"🍦",o:["Es Krim","Nasi","Roti","Mie"],a:"Es Krim"}]
 };
-
-function bicara(teks){
-  try{ let u=new SpeechSynthesisUtterance(teks); u.lang='id-ID'; speechSynthesis.speak(u);}catch(e){}
-}
-function mulai(kategori){
-  skorGame=0; document.getElementById('skorGame').innerText=skorGame;
-  document.getElementById('judulGame').innerText=kategori;
-  dataGame=DATA[kategori]; kunci=kategori;
-  document.getElementById('menu').classList.add('hidden');
-  document.getElementById('game').classList.remove('hidden');
-  tampilSoal();
-}
-function tampilSoal(){
-  let acak = dataGame[Math.floor(Math.random()*dataGame.length)];
-  window.soalAktif = acak;
-  document.getElementById('tampilSoal').innerText=acak.emoji;
-  document.getElementById('tanyaSoal').innerText=acak.q;
-  document.getElementById('pesan').innerText="";
-  let wadah=document.getElementById('pilihan'); wadah.innerHTML="";
-  let opts=[...acak.opts].sort(()=>Math.random()-0.5);
-  opts.forEach(o=>{
-    let b=document.createElement('button'); b.className='pil'; b.innerText=o;
-    b.onclick=()=>cekJawaban(o); wadah.appendChild(b);
-  });
-  bicara(acak.q);
-}
-function cekJawaban(jawab){
-  if(jawab===window.soalAktif.ans){
-    skorGame+=10; skorTotal+=10;
-    document.getElementById('skorGame').innerText=skorGame;
-    document.getElementById('skorTotal').innerText=skorTotal;
-    document.getElementById('pesan').innerText="HEBAT SYERA! 🎉 Kamu Pintar!";
-    bicara("Hebat Syera! Kamu pintar!");
-    setTimeout(tampilSoal, 1200);
-  } else {
-    document.getElementById('pesan').innerText="Yuk coba lagi Syera! 💪";
-    bicara("Yuk coba lagi Syera");
-  }
-}
-function keMenu(){
-  document.getElementById('game').classList.add('hidden');
-  document.getElementById('menu').classList.remove('hidden');
-  bicara("Halo Syera!");
-}
+const EMOJI={ANGKA:"🔢",HURUF:"🔤",WARNA:"🎨",HEWAN:"🦁",BUAH:"🍎",BENTUK:"⭐",SAYUR:"🥕",KENDARAAN:"🚗",PROFESI:"👩‍🏫",BENDA:"✏️",MUSIK:"🎸",OLAHRAGA:"⚽","LAWAN KATA":"🔄",TUBUH:"👀",ALAM:"🌈",MAKANAN:"🍚"};
+let keys=Object.keys(DATA);
+let grid=document.getElementById('menuGrid');
+keys.forEach((k,i)=>{
+  let b=document.createElement('button'); b.className='btn c'+(i+1); b.innerText=EMOJI[k]+" "+k; b.onclick=()=>mulai(k); grid.appendChild(b);
+});
+function bicara(t){try{let u=new SpeechSynthesisUtterance(t);u.lang='id-ID';speechSynthesis.speak(u);}catch(e){}}
+function mulai(k){skorGame=0;document.getElementById('skorGame').innerText=0;document.getElementById('judulGame').innerText=k;window.kat=k;document.getElementById('menu').classList.add('hidden');document.getElementById('game').classList.remove('hidden');tampil();}
+function tampil(){let d=DATA[window.kat][Math.floor(Math.random()*5)];window.saat=d;document.getElementById('tampilSoal').innerText=d.e;document.getElementById('tanyaSoal').innerText=d.q;document.getElementById('pesan').innerText="";let w=document.getElementById('pilihan');w.innerHTML="";[...d.o].sort(()=>Math.random()-0.5).forEach(o=>{let b=document.createElement('button');b.className='pil';b.innerText=o;b.onclick=()=>cek(o);w.appendChild(b);});bicara(d.q);}
+function cek(j){if(j===window.saat.a){skorGame+=10;skorTotal+=10;document.getElementById('skorGame').innerText=skorGame;document.getElementById('skorTotal').innerText=skorTotal;document.getElementById('pesan').innerText="HEBAT SYERA! 🎉";bicara("Hebat Syera! Kamu pintar!");setTimeout(tampil,1100);}else{document.getElementById('pesan').innerText="Yuk coba lagi Syera! 💪";bicara("Yuk coba lagi Syera");}}
+function keMenu(){document.getElementById('game').classList.add('hidden');document.getElementById('menu').classList.remove('hidden');}
 </script>
 </body>
 </html>
